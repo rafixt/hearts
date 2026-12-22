@@ -22,10 +22,10 @@ import time
 
 FPS = 20
 PHRASES = [
-    "I love you", "ভালোবাসি", "मैं तुमसे प्यार करता हूँ", "أحبك",
+    "I love you", "Bhalobashi", "Main tumse pyar karta hun", "Ahibbuk",
     "Te amo", "Je t'aime", "愛してる", "사랑해", "Я люблю тебя",
     "Ich liebe dich", "Ti amo", "Eu te amo", "Seni seviyorum",
-    "我爱你", "دوستت دارم", "میں تم سے محبت کرتا ہوں", "Ik hou van je",
+    "我爱你", "Dooset daram", "Main tum se mohabbat karta hun", "Ik hou van je",
     "Kocham cię", "Szeretlek", "Te iubesc", "Σ' αγαπώ", "אני אוהב אותך",
 ]
 PINKS = [(255, 90, 160), (255, 130, 190), (255, 170, 215),
@@ -82,7 +82,7 @@ def main():
             t = time.monotonic() - start
             grid = [[" "] * cols for _ in range(rows)]
             colours = [[None] * cols for _ in range(rows)]
-            cx, cy = cols / 2, rows / 2 - 1
+            cx, cy = cols / 2, rows / 2
             scale = min(cols * 0.44, rows * 1.0)
             turn = math.cos(t * 0.35)          # slow turning
             beat = 1 + 0.04 * max(0.0, math.sin(t * 3.6)) ** 3
@@ -112,8 +112,8 @@ def main():
                 x0 = int(cx - len(text) / 2)
                 for i, ch in enumerate(text):
                     if 0 <= x0 + i < cols:
-                        grid[rows - 3][x0 + i] = ch
-                        colours[rows - 3][x0 + i] = (255, 180, 220)
+                        grid[int(rows * 0.80)][x0 + i] = ch
+                        colours[int(rows * 0.80)][x0 + i] = (255, 180, 220)
 
             lines = []
             for y in range(rows):

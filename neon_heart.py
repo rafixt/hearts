@@ -79,7 +79,7 @@ def main():
                 if math.sin(t * 2 + tw * 9) > -0.2:
                     put(sx * cols, sy * rows, ".", (90, 90, 140))
 
-            cx, cy = cols / 2, rows / 2 - 1
+            cx, cy = cols / 2, rows / 2
             scale = min(cols * 0.42, rows * 0.95)
             beat = 1 + 0.07 * max(0.0, math.sin(t * 4.2)) ** 3
             swing = math.sin(t * 0.9) * 0.18
@@ -126,7 +126,7 @@ def main():
                 colour = tuple(int(c * fade) for c in (255, 180, 220))
                 x0 = int(cx - len(text) / 2)
                 for i, ch in enumerate(text):
-                    put(x0 + i, rows - 3, ch, colour)
+                    put(x0 + i, int(rows * 0.80), ch, colour)
 
             lines = []
             for y in range(rows):
