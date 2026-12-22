@@ -10,10 +10,15 @@ Pure Python — nothing to install.
 | `neon_heart.py` | A 3D-style neon heart: outline traced, rings unfold, it swings and beats, sparks fly, and a quote appears word by word |
 | `love_you_heart.py` | "I love you" in many languages and scripts flies in, settles into a heart, and the heart slowly turns with glitter |
 
-## Install
+## Install (once)
 
-Nothing to install. You only need Python, which Termux already has
-(if not: `pkg install python`).
+```bash
+pkg update
+pkg upgrade -y
+pkg install git python
+git clone https://github.com/rafixt/termux-hearts.git
+cd termux-hearts
+```
 
 ## How to run
 
