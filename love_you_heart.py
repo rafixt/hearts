@@ -22,11 +22,8 @@ import time
 
 FPS = 20
 PHRASES = [
-    "I love you", "Bhalobashi", "Main tumse pyar karta hun", "Ahibbuk",
-    "Te amo", "Je t'aime", "愛してる", "사랑해", "Я люблю тебя",
-    "Ich liebe dich", "Ti amo", "Eu te amo", "Seni seviyorum",
-    "我爱你", "Dooset daram", "Main tum se mohabbat karta hun", "Ik hou van je",
-    "Kocham cię", "Szeretlek", "Te iubesc", "Σ' αγαπώ", "אני אוהב אותך",
+    "I love you", "Bhalobashi", "Te amo", "Je t'aime", "Ti amo",
+    "Eu te amo", "Ahibbuk", "Kocham cie", "Szeretlek", "Te iubesc",
 ]
 PINKS = [(255, 90, 160), (255, 130, 190), (255, 170, 215),
          (240, 80, 140), (255, 200, 230)]
@@ -54,7 +51,7 @@ def main():
 
     # Target spots: several rings inside the heart outline.
     targets = []
-    for ring, count in ((1.0, 26), (0.78, 20), (0.56, 15), (0.34, 9)):
+    for ring, count in ((1.0, 16), (0.74, 11), (0.48, 7)):
         for i in range(count):
             tt = i / count * math.tau + ring
             hx, hy = heart_point(tt)
@@ -84,9 +81,23 @@ def main():
             colours = [[None] * cols for _ in range(rows)]
             cx, cy = cols / 2, rows / 2
             scale = min(cols * 0.44, rows * 1.0)
-            turn = math.cos(t * 0.35)          # slow turning
+            turn = 0.78 + 0.22 * math.cos(t * 0.35)   # gentle sway, never flips flat
             beat = 1 + 0.04 * max(0.0, math.sin(t * 3.6)) ** 3
 
+            # Heart outline first, so the shape reads clearly.
+            for ring, ch, colour in ((1.0, "●", (255, 90, 160)),
+                                     (0.74, "·", (200, 80, 140)),
+                                     (0.48, "·", (160, 70, 120))):
+                for i in range(160):
+                    tt = i / 160 * math.tau
+                    hx, hy = heart_point(tt)
+                    ix = int(round(cx + hx * ring * turn * scale * beat))
+                    iy = int(round(cy + hy * ring * scale * 0.52 * beat))
+                    if 0 <= ix < cols and 0 <= iy < rows:
+                        grid[iy][ix] = ch
+                        colours[iy][ix] = colour
+
+            placed = []
             for w in words:
                 p = max(0.0, min(1.0, (t / 5.0 - w["delay"]) / (1 - w["delay"])))
                 ease = 1 - (1 - p) ** 3
@@ -94,11 +105,15 @@ def main():
                 hy = w["start"][1] + (w["home"][1] - w["start"][1]) * ease
                 x = int(round(cx + hx * scale * beat - len(w["text"]) / 2))
                 y = int(round(cy + hy * scale * 0.52 * beat))
-                if 0 <= y < rows:
-                    for i, ch in enumerate(w["text"]):
-                        if 0 <= x + i < cols:
-                            grid[y][x + i] = ch
-                            colours[y][x + i] = w["colour"]
+                if not (0 <= y < rows and 0 <= x and x + len(w["text"]) <= cols):
+                    continue
+                if any(abs(y - py) < 2 and x < px + pw + 1 and px < x + len(w["text"]) + 1
+                       for px, py, pw in placed):
+                    continue
+                placed.append((x, y, len(w["text"])))
+                for i, ch in enumerate(w["text"]):
+                    grid[y][x + i] = ch
+                    colours[y][x + i] = w["colour"]
 
             for gx, gy, phase in glitter:
                 if math.sin(t * 3 + phase * 12) > 0.86:
