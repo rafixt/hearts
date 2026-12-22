@@ -11,10 +11,6 @@ while white glitter flashes on it.
 
 No packages needed - pure Python. Stop with Ctrl + C.
 
-Termux adaptation inspired by the Love-you-heart project by
-Biswajit Sahoo (@neutron.py):
-https://github.com/Biswajit-sahoo-code/Py-animation
-(The original renders an MP4 on PC; this one runs live in Termux.)
 """
 
 import argparse
@@ -35,13 +31,11 @@ PHRASES = [
 PINKS = [(255, 90, 160), (255, 130, 190), (255, 170, 215),
          (240, 80, 140), (255, 200, 230)]
 
-
 def heart_point(t):
     x = 16 * math.sin(t) ** 3
     y = (13 * math.cos(t) - 5 * math.cos(2 * t)
          - 2 * math.cos(3 * t) - math.cos(4 * t))
     return x / 17.0, -y / 17.0
-
 
 def main():
     ap = argparse.ArgumentParser(description="Love-you heart in Termux")
@@ -155,7 +149,6 @@ def main():
             out.write(b"\033[?25h\033[?1049l")
             out.flush()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

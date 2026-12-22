@@ -3,10 +3,6 @@
 Glowing heart animations that run live inside Termux.
 Pure Python — nothing to install.
 
-> Termux adaptations inspired by the 3D heart and Love-you-heart projects in
-> [Biswajit Sahoo's (@neutron.py) Py-animation](https://github.com/Biswajit-sahoo-code/Py-animation).
-> The original idea and credit belong to the original author.
-
 ## Files
 
 | File | What it does |
@@ -37,14 +33,3 @@ python neon_heart.py --duration 14      # stop after 14 seconds
 python love_you_heart.py --name "Rafi"  # name under the heart
 python love_you_heart.py --duration 15
 ```
-
-## Differences from the originals
-
-- The originals run on PC (pygame window / MP4 render).
-- These versions draw with coloured dots and characters directly in
-  the Termux terminal, in a loop.
-
-## Credits
-
-- Original projects: [Py-animation](https://github.com/Biswajit-sahoo-code/Py-animation) by Biswajit Sahoo (@neutron.py)
-- Termux versions rewritten in pure Python.

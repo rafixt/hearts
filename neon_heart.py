@@ -11,10 +11,6 @@ sparks fly, and a quote fades in.
 
 No packages needed - pure Python. Stop with Ctrl + C.
 
-Termux adaptation inspired by the 3D heart project by
-Biswajit Sahoo (@neutron.py):
-https://github.com/Biswajit-sahoo-code/Py-animation
-(The original is a pygame window on PC; this one runs in Termux.)
 """
 
 import argparse
@@ -30,7 +26,6 @@ DURATION = 0           # 0 = loop forever
 
 STOPS = [(255, 50, 150), (255, 90, 210), (170, 90, 255), (70, 200, 255)]
 
-
 def gradient(p):
     p = max(0.0, min(0.999, p)) * (len(STOPS) - 1)
     i = int(p)
@@ -38,13 +33,11 @@ def gradient(p):
     a, b = STOPS[i], STOPS[i + 1]
     return tuple(int(a[k] + (b[k] - a[k]) * f) for k in range(3))
 
-
 def heart_point(t):
     x = 16 * math.sin(t) ** 3
     y = (13 * math.cos(t) - 5 * math.cos(2 * t)
          - 2 * math.cos(3 * t) - math.cos(4 * t))
     return x / 17.0, -y / 17.0
-
 
 def main():
     ap = argparse.ArgumentParser(description="Neon heart in Termux")
@@ -169,7 +162,6 @@ def main():
             out.write(b"\033[?25h\033[?1049l")
             out.flush()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
