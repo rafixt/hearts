@@ -12,7 +12,6 @@ Pure Python — nothing to install.
 | `heartbreak.py` | A heart of dots cracks and falls apart |
 | `love_languages.py` | A heart filled with love words from many languages |
 | `lifeline.py` | An ECG line under a beating heart |
-| `heart_infinity.py` | Scarlet heart with woven infinity light |
 | `heart_30_languages.py` | Beating heart with I love you in 30 languages |
 
 ## Install (once)
@@ -30,7 +29,6 @@ cd hearts
 ```bash
 python neon_heart.py
 python heart_30_languages.py
-python heart_infinity.py
 python lifeline.py
 python love_languages.py
 python heartbreak.py
