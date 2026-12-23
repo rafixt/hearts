@@ -9,6 +9,8 @@ Pure Python — nothing to install.
 |---|---|
 | `neon_heart.py` | A 3D-style neon heart: outline traced, rings unfold, it swings and beats, sparks fly, and a quote appears word by word |
 | `love_you_heart.py` | "I love you" in many languages and scripts flies in, settles into a heart, and the heart slowly turns with glitter |
+| `heartbreak.py` | A heart of dots cracks and falls apart |
+| `love_languages.py` | A heart filled with love words from many languages |
 
 ## Install (once)
 
@@ -24,6 +26,8 @@ cd hearts
 
 ```bash
 python neon_heart.py
+python love_languages.py
+python heartbreak.py
 python love_you_heart.py
 ```
 
