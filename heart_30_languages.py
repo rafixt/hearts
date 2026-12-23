@@ -43,14 +43,14 @@ WORDS=["I love you","Bhalobashi","Te amo","Je t'aime","Ich liebe dich","Ti amo",
 "Chan rak khun","Anh yeu em","Nakupenda","Ke a go rata","Ndinokuda","Mo ni fe","Uthanda wena","Jag alskar dig"]
 rng=random.Random(29)
 pts=[]
-for i in range(900):
+for i in range(2600):
     a=rng.uniform(0,6.283); r=rng.random()**0.5
     pts.append((16*math.sin(a)**3*r,(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a))*r))
 def draw(put,W,H,t):
     cx,cy=W/2,H*0.42; S=min(W/36,H/18)
     beat=1+0.07*max(0,math.sin(t*4))**3
     for x,y in pts: put(cx+x*S*beat,cy-y*S*0.55*beat,"●",(255,85,140))
-    idx=int(t//1.6)%len(WORDS); txt=WORDS[idx]
+    idx=int(t//0.9)%len(WORDS); txt=WORDS[idx]
     for i,ch in enumerate(txt): put(int(cx-len(txt)/2)+i,H*0.82,ch,(255,225,235))
     num=f"{idx+1} / 30"
     for i,ch in enumerate(num): put(int(cx-len(num)/2)+i,H*0.88,ch,(210,180,200))

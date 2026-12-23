@@ -39,13 +39,13 @@ def run(draw):
 
 def draw(put,W,H,t):
     cx,cy=W/2,H/2; S=min(W/36,H/18)
-    for i in range(420):
-        a=i/420*6.283
+    for i in range(900):
+        a=i/900*6.283
         x=16*math.sin(a)**3; y=13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a)
         glow=0.7+0.3*math.sin(t*3-a*3)
         put(cx+x*S,cy-y*S*0.55,"●",(int(255*glow),int(45*glow),int(80*glow)))
-    for i in range(220):
-        a=i/220*6.283
+    for i in range(600):
+        a=i/600*6.283
         x=11*math.sin(a); y=5.5*math.sin(a)*math.cos(a)
         put(cx+x*S,cy+1-y*S*0.55,"●",(255,220,150))
 if __name__=="__main__": run(draw)

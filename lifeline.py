@@ -39,7 +39,7 @@ def run(draw):
 
 rng=random.Random(23)
 pts=[]
-for i in range(800):
+for i in range(2600):
     a=rng.uniform(0,6.283); r=rng.random()**0.5
     pts.append((16*math.sin(a)**3*r,(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a))*r))
 def draw(put,W,H,t):
