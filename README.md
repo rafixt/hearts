@@ -16,8 +16,8 @@ Pure Python — nothing to install.
 pkg update
 pkg upgrade -y
 pkg install git python
-git clone https://github.com/rafixt/termux-hearts.git
-cd termux-hearts
+git clone https://github.com/rafixt/hearts.git
+cd hearts
 ```
 
 ## How to run
